@@ -92,16 +92,13 @@ void RtScene::updateDynamic(const Input& input) {
       const auto desc  = makeDesc(part.bucketId, part.vboId, part.geometry.iboOffset, alpha);
       if(alpha == Material::Solid || alpha == Material::AlphaTest)
         selectBatch(skins, alpha).addGeometry(part.geometry, desc);
-      else if(alpha == Material::Water)
-        morphWater.addGeometry(part.geometry, desc);
       else
-        morphOther.addGeometry(part.geometry, desc);
+        deformableOther.addGeometry(part.geometry, desc);
       }
     }
 
   buildBlasGroup(skins, CM_Opaque, CM_Transparent);
-  buildBlas(morphWater, RtInstanceFlags::Opaque, CM_Water);
-  buildBlas(morphOther, RtInstanceFlags::NonOpaque, CM_Unknown);
+  buildBlas(deformableOther, RtInstanceFlags::NonOpaque, CM_Unknown);
   }
 
 auto RtScene::makeDesc(uint32_t bucketId, uint32_t vboId, size_t firstIndex, Material::AlphaFunc alpha) -> RtObjectDesc {

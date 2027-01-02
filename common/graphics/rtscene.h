@@ -99,8 +99,7 @@ class RtScene {
 
     BlasGroup landscape;
     BlasGroup skins;
-    BlasBatch morphWater;
-    BlasBatch morphOther;
+    BlasBatch deformableOther;
 
     mutable std::atomic_bool landscapeDirty = true;
     mutable std::atomic_bool staticDirty    = true;
